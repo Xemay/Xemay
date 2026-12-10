@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
   compatibilityDate: '2026-07-31',
   ssr: true,
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   ignore: ['**/HeroSection copy.vue'],
   modules: ['@nuxt/image', '@nuxt/icon', '@nuxt/content'],
   css: ['~/assets/css/fonts.css', '~/assets/css/main.css'],
@@ -12,13 +12,17 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      htmlAttrs: { lang: 'ru' },
-      link: [
-        { key: 'canonical', rel: 'canonical', href: 'https://xemay.dev/' },
+      htmlAttrs: { lang: 'en' },
+      script: [
+        {
+          key: 'journal-theme-init',
+          tagPriority: 'critical',
+          innerHTML: "try{document.documentElement.dataset.theme=localStorage.getItem('poise-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}",
+        },
       ],
       meta: [
-        { name: 'theme-color', content: '#f5f5f7' },
-        { name: 'color-scheme', content: 'light' },
+        { name: 'theme-color', content: '#0f1115' },
+        { name: 'color-scheme', content: 'dark' },
       ],
     },
   },
